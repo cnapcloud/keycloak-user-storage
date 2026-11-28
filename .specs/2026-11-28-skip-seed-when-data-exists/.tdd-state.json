@@ -16,7 +16,7 @@
         "src/test/java/com/keycloak/userstorage/DataInitializerTest.java"
       ],
       "depends_on": [],
-      "red_at": "2026-11-28T10:05:00Z",
+      "red_at": "2026-11-28T10:00:38Z",
       "red_failure_excerpt": "AC-002..005 fail as expected: userRepository.save invoked 16x and credentialDataRepository 16 interactions despite existing users; count() never called. AC-001 passes (characterization of current behaviour)"
     },
     "T-002": {
@@ -32,7 +32,7 @@
       "depends_on": [
         "T-001"
       ],
-      "red_at": "2026-11-28T10:40:00Z",
+      "red_at": "2026-11-28T10:02:00Z",
       "red_failure_excerpt": "AC-007 fails as expected: AssertionFailedError expected <1> but was <0> - no INFO log line is written when the seed load is skipped; AC-006 has no dedicated test (verified by full-suite run)"
     }
   }

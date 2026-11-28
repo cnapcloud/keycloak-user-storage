@@ -6,7 +6,7 @@
 ---
 
 ### T-001 — red
-- when: 2026-11-28T10:05:00Z
+- when: 2026-11-28T10:00:38Z (red 실행 시 테스트 출력의 `createdDate` 시계 기준, KST 19:00:38)
 - tests (`com.keycloak.userstorage.DataInitializerTest`):
   - `initData_emptyStore_savesEverySeedUserAndCredential` — `@Tag("AC-001")` — characterization, 현재 동작이라 바로 PASS (강제로 red로 만들지 않음)
   - `initData_storeHasUsers_savesNoSeedUser` — `@Tag("AC-002")`
@@ -38,7 +38,7 @@
 - `.tdd-state.json`: T-001 phase = done
 
 ### T-002 — red
-- when: 2026-11-28T10:40:00Z
+- when: ~2026-11-28T10:02:00Z (근사값: T-001 커밋 10:01:49Z 이후, T-002 커밋 10:02:41Z 이전. 정확한 실행 시각은 기록하지 못함)
 - tests (`com.keycloak.userstorage.DataInitializerTest`):
   - `initData_storeHasUsers_logsOneInfoLine` — `@Tag("AC-007")` — Logback `ListAppender`를 `DataInitializer` 로거에 붙여 INFO 1건을 단언
   - AC-006은 별도 테스트 없음: 이 태스크 완료 후 전체 스위트 결과로 확인 (03-design Test strategy)
