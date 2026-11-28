@@ -29,6 +29,10 @@ public class DataInitializer {
 
     @PostConstruct
     public void initData() {
+        if (userRepository.count() > 0) {
+            return;
+        }
+
         ObjectMapper objectMapper = JacksonConfig.getMapper();
 
         try {

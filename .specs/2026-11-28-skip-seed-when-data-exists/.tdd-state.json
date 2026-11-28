@@ -1,0 +1,37 @@
+{
+  "feature_id": "2026-11-28-skip-seed-when-data-exists",
+  "active_task": null,
+  "tasks": {
+    "T-001": {
+      "phase": "done",
+      "acs_covered": [
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004",
+        "AC-005"
+      ],
+      "files_in_scope": [
+        "src/main/java/com/keycloak/userstorage/DataInitializer.java",
+        "src/test/java/com/keycloak/userstorage/DataInitializerTest.java"
+      ],
+      "depends_on": [],
+      "red_at": "2026-11-28T10:05:00Z",
+      "red_failure_excerpt": "AC-002..005 fail as expected: userRepository.save invoked 16x and credentialDataRepository 16 interactions despite existing users; count() never called. AC-001 passes (characterization of current behaviour)"
+    },
+    "T-002": {
+      "phase": "pending",
+      "acs_covered": [
+        "AC-006",
+        "AC-007"
+      ],
+      "files_in_scope": [
+        "src/main/java/com/keycloak/userstorage/DataInitializer.java",
+        "src/test/java/com/keycloak/userstorage/DataInitializerTest.java"
+      ],
+      "depends_on": [
+        "T-001"
+      ]
+    }
+  }
+}
