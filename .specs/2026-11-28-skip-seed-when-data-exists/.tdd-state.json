@@ -20,7 +20,7 @@
       "red_failure_excerpt": "AC-002..005 fail as expected: userRepository.save invoked 16x and credentialDataRepository 16 interactions despite existing users; count() never called. AC-001 passes (characterization of current behaviour)"
     },
     "T-002": {
-      "phase": "pending",
+      "phase": "done",
       "acs_covered": [
         "AC-006",
         "AC-007"
@@ -31,7 +31,9 @@
       ],
       "depends_on": [
         "T-001"
-      ]
+      ],
+      "red_at": "2026-11-28T10:40:00Z",
+      "red_failure_excerpt": "AC-007 fails as expected: AssertionFailedError expected <1> but was <0> - no INFO log line is written when the seed load is skipped; AC-006 has no dedicated test (verified by full-suite run)"
     }
   }
 }

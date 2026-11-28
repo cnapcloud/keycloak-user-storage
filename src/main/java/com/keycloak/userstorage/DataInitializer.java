@@ -17,7 +17,9 @@ import com.keycloak.userstorage.repository.CredentialDataRepository;
 import com.keycloak.userstorage.repository.UserRepository;
 
 import jakarta.annotation.PostConstruct;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @Component
 public class DataInitializer {
 
@@ -29,7 +31,9 @@ public class DataInitializer {
 
     @PostConstruct
     public void initData() {
-        if (userRepository.count() > 0) {
+        long existingUserCount = userRepository.count();
+        if (existingUserCount > 0) {
+            log.info("Seed data load skipped: {} user(s) already exist", existingUserCount);
             return;
         }
 

@@ -36,3 +36,29 @@
 - changes: 없음. 변경이 3줄(조건 + return)이라 줄일 것이 없다. 신규 로그는 T-002 범위.
 - result: PASS — suite green (코드 변경 없음)
 - `.tdd-state.json`: T-001 phase = done
+
+### T-002 — red
+- when: 2026-11-28T10:40:00Z
+- tests (`com.keycloak.userstorage.DataInitializerTest`):
+  - `initData_storeHasUsers_logsOneInfoLine` — `@Tag("AC-007")` — Logback `ListAppender`를 `DataInitializer` 로거에 붙여 INFO 1건을 단언
+  - AC-006은 별도 테스트 없음: 이 태스크 완료 후 전체 스위트 결과로 확인 (03-design Test strategy)
+- command: `./gradlew test --tests 'com.keycloak.userstorage.DataInitializerTest'`
+- result: 6 tests, 1 FAIL (expected), 5 PASS (T-001 테스트 무영향)
+- excerpt:
+  ```
+  AC-007 AssertionFailedError: expected: <1> but was: <0> — skip 경로에서 로그가 한 줄도 남지 않음
+  ```
+
+### T-002 — green
+- files touched: `src/main/java/com/keycloak/userstorage/DataInitializer.java` (`@Slf4j` 추가, 가드 분기에 `log.info` 한 줄, 건수를 지역 변수 `existingUserCount`로 받음)
+- commands: `./gradlew test --tests 'com.keycloak.userstorage.DataInitializerTest'`, `./gradlew test`
+- result: PASS — class 6/6, full suite 77 tests, 0 failures, 0 errors, 0 skipped (AC-006: baseline 대비 회귀 없음)
+
+### T-002 — refactor
+- changes: 없음. 가드와 로그가 한 분기 안에 모여 있고 중복이 없다.
+- result: PASS — suite green (코드 변경 없음)
+
+### T-002 — simplify
+- changes: 없음. 지역 변수는 조건과 로그가 같은 값을 쓰기 위해 필요하고, 로그 문구는 한 줄이다.
+- result: PASS — suite green (코드 변경 없음)
+- `.tdd-state.json`: T-002 phase = done

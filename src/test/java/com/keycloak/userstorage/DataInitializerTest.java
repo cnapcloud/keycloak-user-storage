@@ -1,5 +1,6 @@
 package com.keycloak.userstorage;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -19,6 +20,12 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.slf4j.LoggerFactory;
+
+import ch.qos.logback.classic.Level;
+import ch.qos.logback.classic.Logger;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.read.ListAppender;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.keycloak.userstorage.config.JacksonConfig;
@@ -100,6 +107,28 @@ class DataInitializerTest {
         dataInitializer.initData();
 
         verify(userRepository, never()).save(any(User.class));
+    }
+
+    @Test
+    @Tag("AC-007")
+    @DisplayName("T-002: given the store already has users, when initData, "
+            + "then exactly one INFO log line says the seed load was skipped")
+    void initData_storeHasUsers_logsOneInfoLine() {
+        Logger initializerLogger = (Logger) LoggerFactory.getLogger(DataInitializer.class);
+        ListAppender<ILoggingEvent> logCapture = new ListAppender<>();
+        logCapture.start();
+        initializerLogger.addAppender(logCapture);
+        try {
+            when(userRepository.count()).thenReturn(EXISTING_USER_COUNT);
+
+            dataInitializer.initData();
+
+            assertEquals(1, logCapture.list.size());
+            assertEquals(Level.INFO, logCapture.list.get(0).getLevel());
+        } finally {
+            initializerLogger.detachAppender(logCapture);
+            logCapture.stop();
+        }
     }
 
     private int seedUserCount() throws IOException {
