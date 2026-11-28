@@ -26,6 +26,7 @@
 
 | 상태 | feature-id | 요약 |
 |---|---|---|
+| 진행 중 (spec) | 2026-11-28-skip-seed-when-data-exists | 기동 시 저장소에 사용자가 이미 있으면 시드 적재 생략 (H2 파일 모드에서 재시작 후 데이터 유지) |
 
 > `/spec`이 이 표에 새 feature를 `진행 중 (spec)`으로 추가하고, `/review`가 Approve 시 "완료 이력"으로 옮긴다.
 > 상태 라벨: `예정` → `진행 중 (spec)` → 중간 phase는 사람이 갱신 (`(plan)`/`(build)`/`(validate)`) → `/review` Approve → "완료 이력".
