@@ -30,6 +30,9 @@ bin/*
 .factorypath
 /build/
 
+# H2 file database (dev profile)
+/data/
+
 # macos
 **/.fuse_*
 .DS_Store
