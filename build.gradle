@@ -53,6 +53,7 @@ dependencyManagement {
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'io.micrometer:micrometer-registry-prometheus'
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.0' // JSON 처리
@@ -66,7 +67,6 @@ dependencies {
     testImplementation "org.junit.vintage:junit-vintage-engine"
     testImplementation 'org.apache.httpcomponents.client5:httpclient5'
     testAnnotationProcessor 'org.projectlombok:lombok:1.18.34'
-
 }
 
 

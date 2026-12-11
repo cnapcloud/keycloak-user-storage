@@ -33,11 +33,12 @@ logging:
 
 management:
   metrics.tags.application: ${spring.application.name}
+  endpoint:
+    prometheus:
+      enabled: true
+    health:
+      show-details: always
   endpoints:
-    prometheus:  
-     enabled: true 	
     web:
       exposure:
         include: "*"
-    health:
-      show-details: ALWAY
