@@ -2,8 +2,8 @@ pipeline {
     agent { label 'build' }
 
 	environment {
-       GITHUB_TOKEN=credentials('github-token')
-       HARBOR_PASSWD=credentials('harbor-password')
+       // username/password credential: HARBOR_USR, HARBOR_PSW 로 나뉘어 주입된다
+       HARBOR=credentials('harbor-robot')
     }
 
 	options {
@@ -13,17 +13,6 @@ pipeline {
 	}
 
 	stages {
-		stage('setup-github') {
-			steps {
-                sh '''
-                   ### git user info !! important to reuse pod. 
-                   git config --global user.email "mirinus@gmail.com"
-                   git config --global user.name "lemon"
-				   git config --global url.https://mirinus:${GITHUB_TOKEN}@github.com/cnapcloud/.insteadOf https://github.com/cnapcloud/
-				'''
-			}	
-        }
-		
 		stage("build") {
 			steps {
 			   sh '''
@@ -32,23 +21,15 @@ pipeline {
 		    }
 	    }
 	    
+	   // gitops 태그 갱신은 Kargo 가 Harbor 의 새 이미지를 감지해 수행한다
 	   stage('push image') {	
 	        steps {
                 sh '''
-                     docker login harbor.cnapcloud.com -u admin -p ${HARBOR_PASSWD}
+                     echo "$HARBOR_PSW" | docker login harbor.cnapcloud.com -u "$HARBOR_USR" --password-stdin
                      make docker-build
 			    ''' 	 
 	  	    }
 	    }
-
-        stage('update gitops') {
-            steps {
-                sh '''
-                    make update-tag
-                 '''         
-            }
-        }
-	    
 
 	}	
 

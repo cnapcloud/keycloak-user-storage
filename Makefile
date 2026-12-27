@@ -2,6 +2,8 @@
 IMAGE_ORG ?= harbor.cnapcloud.com/library
 IMAGE_REPOSITORY ?= ${IMAGE_ORG}/keycloak-user-storage
 IMAGE_TAG ?= $(shell git rev-parse --short=7 HEAD)
+BUILDKIT_ADDR ?= tcp://buildkitd.build.svc:1234
+PLATFORMS ?= linux/amd64,linux/arm64
 
 # Gitops variables
 GITOPS_REPO := https://github.com/cnapcloud/gitops.git
@@ -18,8 +20,9 @@ report: ## make test report and send the result
 	
 docker-build: ## Build the Docker image using BuildKit
 	@echo "[docker-build] Build the Docker image"
-	buildctl --addr tcp://buildkitd.cicd.svc:1234 build \
+	buildctl --addr $(BUILDKIT_ADDR) build \
 	--frontend dockerfile.v0 \
+	--opt platform=$(PLATFORMS) \
 	--local context=. \
 	--local dockerfile=. \
 	--output type=image,name=$(IMAGE_REPOSITORY):$(IMAGE_TAG),push=true
@@ -41,6 +44,6 @@ push: ## push to docker hub
 
 clean: ## Clean up Docker builder cache
 	@echo "[clean] Clean up Docker builder cache."
-	buildctl --addr tcp://buildkitd.cicd.svc:1234 prune --all
+	buildctl --addr $(BUILDKIT_ADDR) prune --all
 
 .PHONY: help build report docker-build-multiarch docker-build docker-build-local docker-push clean
