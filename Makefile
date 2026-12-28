@@ -1,7 +1,7 @@
 # Makefile for Keycloak User Storage SPI
 IMAGE_ORG ?= harbor.cnapcloud.com/library
 IMAGE_REPOSITORY ?= ${IMAGE_ORG}/keycloak-user-storage
-IMAGE_TAG ?= $(shell git rev-parse --short=7 HEAD)
+IMAGE_TAG ?= g$(shell git rev-parse --short=7 HEAD)
 BUILDKIT_ADDR ?= tcp://buildkitd.build.svc:1234
 PLATFORMS ?= linux/amd64,linux/arm64
 
