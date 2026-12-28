@@ -20,12 +20,17 @@ report: ## make test report and send the result
 	
 docker-build: ## Build the Docker image using BuildKit
 	@echo "[docker-build] Build the Docker image"
-	buildctl --addr $(BUILDKIT_ADDR) build \
-	--frontend dockerfile.v0 \
-	--opt platform=$(PLATFORMS) \
-	--local context=. \
-	--local dockerfile=. \
-	--output type=image,name=$(IMAGE_REPOSITORY):$(IMAGE_TAG),push=true
+	# Harbor 의 SHA 태그는 불변이라, 같은 커밋을 다시 빌드하면 push 가 거부된다
+	@if docker buildx imagetools inspect $(IMAGE_REPOSITORY):$(IMAGE_TAG) >/dev/null 2>&1; then \
+		echo "$(IMAGE_REPOSITORY):$(IMAGE_TAG) already exists, skip"; \
+	else \
+		buildctl --addr $(BUILDKIT_ADDR) build \
+		--frontend dockerfile.v0 \
+		--opt platform=$(PLATFORMS) \
+		--local context=. \
+		--local dockerfile=. \
+		--output type=image,name=$(IMAGE_REPOSITORY):$(IMAGE_TAG),push=true; \
+	fi
 	$(MAKE) clean
 	
 update-tag: ## Update the image tag in GitOps repository
